@@ -1,0 +1,530 @@
+/* ============================================
+   THE INVITATION — shared by the portfolio and links pages
+   Toile, jumping horses, double doors & a breakable seal
+   ============================================ */
+
+:root {
+  --primary: #1e3a5f;
+  --primary-deep: #142a47;
+  --primary-light: #2c5aa0;
+  --text: #2d2926;
+  --text-light: #6b625a;
+  --background: #faf7f2;
+  --paper: #fdfaf3;
+  --paper-shade: #f3ecdf;
+  --toile: url('src/img/horse_bluewillow.jpg');
+  --ornament-navy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='108' height='10' viewBox='0 0 108 10'%3E%3Cg fill='none' stroke='%231e3a5f'%3E%3Cpath d='M0 5h44M64 5h44'/%3E%3Cpath d='M54 1l4 4-4 4-4-4z' fill='%231e3a5f'/%3E%3C/g%3E%3C/svg%3E");
+  --ease-door: cubic-bezier(0.6, 0.02, 0.22, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html:not(.js) .invitation-screen {
+  display: none;
+}
+
+.invitation-screen {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 5svh, 3.5rem) 1.25rem clamp(1rem, 3svh, 2rem);
+  overflow: hidden;
+  background-color: var(--background);
+  isolation: isolate;
+  --drift-x: 0px;
+  --drift-y: 0px;
+  transition: opacity 0.9s ease;
+}
+
+/* Blue willow toile, softened to cream where the invitation sits */
+.invitation-screen::before {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  z-index: -2;
+  background-image: var(--toile);
+  background-size: 440px auto;
+  background-repeat: repeat;
+  background-position: center top;
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+  translate: calc(var(--drift-x) * -0.35) calc(var(--drift-y) * -0.35);
+  transition: translate 0.6s var(--ease-soft);
+}
+
+.invitation-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 34% 46% at 50% 46%, rgba(250, 247, 242, 0.9) 0%, rgba(250, 247, 242, 0.62) 55%, rgba(250, 247, 242, 0) 100%),
+    linear-gradient(to bottom, rgba(250, 247, 242, 0) 36%, rgba(250, 247, 242, 0.8) 62%, rgba(250, 247, 242, 0.94) 100%);
+  pointer-events: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 30;
+  padding: 0.6rem 1.1rem;
+  background: var(--primary);
+  color: var(--paper);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transform: translateY(-220%);
+  transition: transform 0.25s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+}
+
+.invitation-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---- The invitation itself ---- */
+.invitation {
+  --inv-w: min(400px, 84vw, calc(68svh / 1.5));
+  --seal: clamp(78px, calc(var(--inv-w) * 0.27), 108px);
+  --door-open: 112deg;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  position: relative;
+  width: var(--inv-w);
+  aspect-ratio: 2 / 3;
+  container-type: inline-size;
+  border-radius: 6px;
+  transform: perspective(1400px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.7s var(--ease-soft);
+  filter: drop-shadow(0 28px 34px rgba(20, 42, 71, 0.28)) drop-shadow(0 6px 10px rgba(20, 42, 71, 0.16));
+}
+
+.invitation.is-tilting {
+  transition: transform 0.12s linear;
+}
+
+/* Cream card revealed behind the doors */
+.invite-card {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.7), transparent 70%),
+    var(--paper);
+  text-align: center;
+  padding: 13cqi 10cqi;
+}
+
+.invite-card::before,
+.invite-card::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.invite-card::before {
+  inset: 3.2cqi;
+  border: 1.5px solid var(--primary);
+}
+
+.invite-card::after {
+  inset: 4.6cqi;
+  border: 0.5px solid rgba(30, 58, 95, 0.55);
+}
+
+.invite-card-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition:
+    opacity 1.1s ease 1s,
+    transform 1.5s var(--ease-soft) 1s;
+}
+
+.invite-flourish {
+  display: block;
+  width: 27cqi;
+  height: 2.5cqi;
+  background: var(--ornament-navy) center / contain no-repeat;
+}
+
+.invite-line {
+  margin: 6cqi 0 1.5cqi;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 5.6cqi, 1.45rem);
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.invite-name {
+  margin-bottom: 5cqi;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.8rem, 17cqi, 4.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--primary);
+}
+
+.come-in-btn {
+  margin-top: 8cqi;
+  padding: 0.85rem 2.2rem;
+  border: none;
+  border-radius: 1px;
+  background: var(--primary);
+  color: var(--paper);
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: clamp(0.9rem, 4cqi, 1.02rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px var(--primary),
+    0 0 0 4px var(--paper),
+    0 0 0 5px var(--primary);
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.come-in-btn:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px var(--primary-light),
+    0 0 0 4px var(--paper),
+    0 0 0 5px var(--primary-light),
+    0 10px 18px rgba(20, 42, 71, 0.18);
+}
+
+.come-in-btn:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 9px;
+}
+
+.invite-alt {
+  margin-top: 6cqi;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 4.4cqi, 1.1rem);
+  color: var(--text-light);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(30, 58, 95, 0.3);
+  padding-bottom: 1px;
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.invite-alt:hover {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* ---- Double doors ---- */
+.doors {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  perspective: 1800px;
+  pointer-events: none;
+}
+
+.door {
+  position: relative;
+  flex: 1 1 50%;
+  transform-style: preserve-3d;
+  transition: transform 2.4s var(--ease-door);
+}
+
+.door-left {
+  transform-origin: left center;
+}
+
+.door-right {
+  transform-origin: right center;
+}
+
+.door-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.door-front {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
+    linear-gradient(160deg, #24466f 0%, var(--primary) 45%, var(--primary-deep) 100%);
+}
+
+.door-left .door-front {
+  border-radius: 6px 0 0 6px;
+  box-shadow: inset -14px 0 18px -14px rgba(5, 12, 24, 0.75);
+}
+
+.door-right .door-front {
+  border-radius: 0 6px 6px 0;
+  box-shadow: inset 14px 0 18px -14px rgba(5, 12, 24, 0.75);
+}
+
+/* Engraved double-rule panels */
+.door-front::before,
+.door-front::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.door-front::before {
+  inset: 6.4cqi;
+  border: 1px solid rgba(243, 236, 223, 0.6);
+}
+
+.door-front::after {
+  inset: 8.2cqi;
+  border: 0.5px solid rgba(243, 236, 223, 0.28);
+}
+
+.door-left .door-front::before { right: 3cqi; }
+.door-left .door-front::after { right: 4.8cqi; }
+.door-right .door-front::before { left: 3cqi; }
+.door-right .door-front::after { left: 4.8cqi; }
+
+/* Toile lining on the inside of each door */
+.door-back {
+  transform: rotateY(180deg);
+  background-color: var(--paper);
+  background-image: var(--toile);
+  background-size: 260px auto;
+  background-position: center;
+  background-blend-mode: multiply;
+  box-shadow: inset 0 0 0 1px rgba(30, 58, 95, 0.25);
+}
+
+.door-left .door-back { border-radius: 0 6px 6px 0; }
+.door-right .door-back { border-radius: 6px 0 0 6px; }
+
+.invitation.is-opening .door-left,
+.invitation.is-open .door-left {
+  transform: rotateY(calc(var(--door-open) * -1));
+}
+
+.invitation.is-opening .door-right,
+.invitation.is-open .door-right {
+  transform: rotateY(var(--door-open));
+}
+
+.invitation.is-opening .invite-card-inner,
+.invitation.is-open .invite-card-inner {
+  opacity: 1;
+  transform: none;
+}
+
+.invitation.is-opening,
+.invitation.is-open {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+}
+
+.invitation.is-resetting,
+.invitation.is-resetting * {
+  transition: none !important;
+}
+
+/* ---- The seal: one button, two halves that part with the doors ---- */
+.seal-half {
+  position: absolute;
+  top: 50%;
+  width: calc(var(--seal) / 2);
+  height: var(--seal);
+  margin-top: calc(var(--seal) / -2);
+  overflow: hidden;
+  filter: drop-shadow(0 5px 7px rgba(5, 12, 24, 0.4));
+}
+
+.door-left .seal-half { right: 0; }
+.door-right .seal-half { left: 0; }
+
+.seal-face {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: var(--seal);
+  height: var(--seal);
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fffdf8 0%, var(--paper-shade) 52%, #e2d6c1 100%);
+  color: var(--primary);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: calc(var(--seal) * 0.25);
+  letter-spacing: 0.02em;
+  box-shadow:
+    inset 0 0 0 calc(var(--seal) * 0.05) var(--paper-shade),
+    inset 0 0 0 calc(var(--seal) * 0.065) var(--primary),
+    inset 0 0 0 calc(var(--seal) * 0.1) var(--paper-shade),
+    inset 0 0 0 calc(var(--seal) * 0.108) rgba(30, 58, 95, 0.45),
+    inset 0 -3px 6px rgba(120, 100, 70, 0.25);
+  transition: transform 0.35s var(--ease-soft);
+}
+
+.door-left .seal-face { left: 0; }
+.door-right .seal-face { right: 0; }
+
+.seal-button {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: var(--seal);
+  height: var(--seal);
+  margin: calc(var(--seal) / -2) 0 0 calc(var(--seal) / -2);
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.3s ease;
+}
+
+.seal-button::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 236, 223, 0.7);
+  animation: seal-ripple 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+.seal-button:hover + .doors .seal-face,
+.seal-button:focus-visible + .doors .seal-face {
+  transform: scale(1.06);
+}
+
+.seal-button:active + .doors .seal-face {
+  transform: scale(0.97);
+}
+
+.seal-button:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 8px;
+}
+
+.invitation.is-opening .seal-button,
+.invitation.is-open .seal-button {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.invitation.is-opening .seal-button::before,
+.invitation.is-open .seal-button::before {
+  animation: none;
+}
+
+@keyframes seal-ripple {
+  0% { transform: scale(0.92); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+/* ---- Jumping horses ---- */
+.invitation-horses {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 100vw);
+  margin-top: 0.5rem;
+  line-height: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  translate: var(--drift-x) var(--drift-y);
+  transition: translate 0.6s var(--ease-soft), opacity 1.2s ease;
+}
+
+.invitation-horses img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.86;
+  clip-path: inset(18% 0 16% 0);
+  margin-block: -10.8% -9.6%;
+}
+
+/* ---- Leaving the invitation ---- */
+.invitation-screen.is-leaving {
+  opacity: 0;
+}
+
+.invitation-screen.is-leaving .invitation {
+  transform: perspective(1400px) translateY(-10px) scale(1.04);
+  transition: transform 0.9s ease;
+}
+
+/* Wide screens: horses gallop either side of the invitation */
+@media (min-width: 1000px) and (min-height: 600px) {
+  .invitation-horses {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(0.5rem, 3svh, 2.5rem);
+    width: min(1320px, 98vw);
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
+  .invitation-horses img {
+    opacity: 0.82;
+  }
+}
+
+@media (max-width: 600px) {
+  .invitation {
+    --door-open: 100deg;
+  }
+}
+
+/* ---- Reduced motion: no swinging, no drifting ---- */
+@media (prefers-reduced-motion: reduce) {
+  .invitation-screen,
+  .invitation-screen::before,
+  .invitation,
+  .invitation-horses,
+  .door,
+  .invite-card-inner,
+  .seal-face,
+  .seal-button,
+  .come-in-btn {
+    transition: none !important;
+  }
+
+  .seal-button::before {
+    animation: none !important;
+  }
+
+  .invitation.is-open .doors {
+    display: none;
+  }
+}
