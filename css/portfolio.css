@@ -1,38 +1,11 @@
 /* ============================================
-   BLUE WILLOW PORTFOLIO — The Invitation
-   Toile, jumping horses & English-country stationery
+   PORTFOLIO — the home page behind the invitation
    ============================================ */
 
 :root {
-  --primary: #1e3a5f;
-  --primary-deep: #142a47;
-  --primary-light: #2c5aa0;
-  --primary-pale: #7ba3cc;
-  --primary-faint: #c8daea;
-  --text: #2d2926;
-  --text-light: #6b625a;
-  --background: #faf7f2;
-  --background-alt: #f0ebe3;
-  --paper: #fdfaf3;
-  --paper-shade: #f3ecdf;
-  --border: #c8bfb0;
-  --border-light: #ddd5c9;
-  --shadow: rgba(30, 58, 95, 0.08);
-  --card-bg: #fdfbf8;
   --content-max: 1080px;
   --section-pad: clamp(5rem, 9vw, 8rem);
   --toile-gutter: 5.75rem;
-  --toile: url('src/img/horse_bluewillow.jpg');
-  --ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='108' height='10' viewBox='0 0 108 10'%3E%3Cg fill='none' stroke='%237ba3cc'%3E%3Cpath d='M0 5h44M64 5h44'/%3E%3Cpath d='M54 1l4 4-4 4-4-4z' fill='%237ba3cc'/%3E%3C/g%3E%3C/svg%3E");
-  --ornament-navy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='108' height='10' viewBox='0 0 108 10'%3E%3Cg fill='none' stroke='%231e3a5f'%3E%3Cpath d='M0 5h44M64 5h44'/%3E%3Cpath d='M54 1l4 4-4 4-4-4z' fill='%231e3a5f'/%3E%3C/g%3E%3C/svg%3E");
-  --ease-door: cubic-bezier(0.6, 0.02, 0.22, 1);
-  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
 }
 
 html {
@@ -40,9 +13,6 @@ html {
 }
 
 body {
-  font-family: 'Crimson Pro', 'Georgia', serif;
-  color: var(--text);
-  background-color: var(--background);
   line-height: 1.75;
   font-size: 1.15rem;
 }
@@ -50,44 +20,6 @@ body {
 p {
   font-size: 1.15rem;
   line-height: 1.8;
-}
-
-a {
-  color: var(--primary);
-}
-
-img {
-  max-width: 100%;
-}
-
-.visually-hidden {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.hidden {
-  position: absolute;
-  left: -9999px;
-  top: -9999px;
-  height: 1px;
-  width: 1px;
-  overflow: hidden;
-}
-
-[tabindex="-1"]:focus {
-  outline: none;
-}
-
-:focus-visible {
-  outline: 2px solid var(--primary-light);
-  outline-offset: 3px;
 }
 
 /* ---- Stage switching ---- */
@@ -185,7 +117,7 @@ main {
 }
 
 .logo {
-  font-family: 'Imperial Script', 'Playfair Display', cursive;
+  font-family: var(--font-script);
   font-size: 1.85rem;
   font-weight: 400;
   line-height: 1;
@@ -269,7 +201,7 @@ main {
 }
 
 .masthead-name {
-  font-family: 'Imperial Script', 'Playfair Display', cursive;
+  font-family: var(--font-script);
   font-size: clamp(3rem, 13.5vw, 9.5rem);
   line-height: 1.1;
   font-weight: 400;
@@ -354,11 +286,11 @@ main {
 }
 
 .place-card .place-card-typewriter {
-  background-image: url('src/img/work-typewriter-farm.jpg');
+  background-image: url('../src/img/work-typewriter-farm.jpg');
 }
 
 .place-card .place-card-pen {
-  background-image: url('src/img/contact-fountain-pen.jpg');
+  background-image: url('../src/img/contact-fountain-pen.jpg');
 }
 
 .place-card-body {
@@ -378,7 +310,7 @@ main {
 }
 
 .place-card-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.8rem, 2.6vw, 2.2rem);
   font-weight: 700;
   color: var(--primary);
@@ -415,7 +347,7 @@ main section:not(.masthead) {
 }
 
 section h2 {
-  font-family: 'Playfair Display', 'Georgia', serif;
+  font-family: var(--font-display);
   text-align: center;
   font-size: clamp(2.35rem, 4.5vw, 3.4rem);
   margin-bottom: 0.75rem;
@@ -444,7 +376,7 @@ main section:not(.masthead) h2::after {
 }
 
 .sub-heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-display);
   text-align: center;
   font-size: 1.45rem;
   color: var(--primary);
@@ -564,7 +496,7 @@ main section:not(.masthead) h2::after {
 }
 
 .project-overlay-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.35rem;
   color: var(--paper);
   font-weight: 600;
@@ -605,7 +537,7 @@ main section:not(.masthead) h2::after {
 }
 
 .project-meta h3 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-display);
   color: var(--primary);
   font-size: 1.45rem;
   margin-bottom: 0.55rem;
@@ -778,7 +710,7 @@ main section:not(.masthead) h2::after {
 }
 
 .podcast-show {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-display);
   color: var(--primary);
   font-size: 1.2rem;
   font-weight: 600;
@@ -863,7 +795,7 @@ main section:not(.masthead) h2::after {
   border-radius: 0;
   background: transparent;
   color: var(--text);
-  font-family: 'Crimson Pro', serif;
+  font-family: var(--font-body);
   font-size: 1.18rem;
   transition: border-color 0.25s;
 }
@@ -889,7 +821,7 @@ main section:not(.masthead) h2::after {
   border: 1px solid var(--primary);
   border-radius: 2px;
   cursor: pointer;
-  font-family: 'Crimson Pro', serif;
+  font-family: var(--font-body);
   font-size: 1.15rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -943,7 +875,7 @@ footer .logo span {
 .footer-section h3 {
   color: var(--primary-faint);
   margin-bottom: 1rem;
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-display);
   font-size: 1.05rem;
   letter-spacing: 0.04em;
 }

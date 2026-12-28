@@ -1,0 +1,46 @@
+/* ============================================
+   DESIGN TOKENS — shared by every page
+   Colours, type, textures and motion live here once.
+   ============================================ */
+
+:root {
+  /* Navy & cream */
+  --primary: #1e3a5f;
+  --primary-deep: #142a47;
+  --primary-light: #2c5aa0;
+  --primary-pale: #7ba3cc;
+  --primary-faint: #c8daea;
+  --text: #2d2926;
+  --text-light: #6b625a;
+  --background: #faf7f2;
+  --background-alt: #f0ebe3;
+  --paper: #fdfaf3;
+  --card-bg: #fdfbf8;
+  --border: #c8bfb0;
+  --border-light: #ddd5c9;
+
+  /* Antique gold foil */
+  --gold: #b8924a;
+  --gold-light: #e6cf94;
+  --gold-foil: linear-gradient(115deg, #8c6d32 0%, #d4b56f 16%, #f3e2a9 28%, #b8924a 44%, #ecd492 60%, #9b7a3a 78%, #d9bd7c 100%);
+  --gold-foil-deep: linear-gradient(115deg, #7a5c25 0%, #b8924a 20%, #dcc07f 34%, #9a7737 50%, #c7a45d 68%, #80622a 84%, #b8964f 100%);
+
+  /* Type */
+  --font-body: 'Crimson Pro', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-script: 'Imperial Script', 'Playfair Display', cursive;
+
+  /* Textures & ornaments */
+  --toile: url('../src/img/horse_bluewillow.jpg');
+  --ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='108' height='10' viewBox='0 0 108 10'%3E%3Cg fill='none' stroke='%237ba3cc'%3E%3Cpath d='M0 5h44M64 5h44'/%3E%3Cpath d='M54 1l4 4-4 4-4-4z' fill='%237ba3cc'/%3E%3C/g%3E%3C/svg%3E");
+  --ornament-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='14' viewBox='0 0 140 14'%3E%3Cg fill='none' stroke='%23a8843f' stroke-width='.8'%3E%3Cpath d='M0 7h52M88 7h52'/%3E%3Cpath d='M52 7c4-5 9-5 12 0M88 7c-4-5-9-5-12 0M52 7c4 5 9 5 12 0M88 7c-4 5-9 5-12 0'/%3E%3Cpath d='M70 2l5 5-5 5-5-5z' fill='%23b8924a'/%3E%3C/g%3E%3C/svg%3E");
+  --linen:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px);
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .24 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .32 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Motion */
+  --ease-door: cubic-bezier(0.6, 0.02, 0.22, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}

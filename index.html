@@ -19,13 +19,16 @@
   <script>
     (function () {
       var hash = window.location.hash.slice(1);
+      // Hashes that open straight onto the portfolio: add new section ids here
       var portfolioHashes = ['portfolio', 'work', 'about', 'contact'];
       document.documentElement.setAttribute('data-stage', portfolioHashes.indexOf(hash) > -1 ? 'portfolio' : 'invite');
       document.documentElement.classList.add('js');
     })();
   </script>
-  <link rel="stylesheet" href="invitation.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/invitation.css">
+  <link rel="stylesheet" href="css/portfolio.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -77,28 +80,6 @@
             <a href="links/?opened" class="invite-alt">or see my links &amp; favourites</a>
           </div>
         </div>
-
-        <button type="button" class="seal-button" id="open-seal" aria-controls="invite-card" aria-expanded="false" aria-label="Open the invitation"></button>
-
-        <div class="doors" aria-hidden="true">
-          <div class="door door-left">
-            <div class="door-face door-front">
-              <span class="door-art"></span>
-              <span class="vellum"></span>
-              <span class="seal-half"><span class="seal-face">MC</span></span>
-            </div>
-            <div class="door-face door-back"></div>
-          </div>
-          <div class="door door-right">
-            <div class="door-face door-front">
-              <span class="door-art"></span>
-              <span class="vellum"></span>
-              <span class="seal-half"><span class="seal-face">MC</span></span>
-            </div>
-            <div class="door-face door-back"></div>
-          </div>
-        </div>
-        <p class="invitation-hint" aria-hidden="true"><span><span class="hint-touch">Tap</span><span class="hint-mouse">Click</span> the seal to open</span></p>
       </div>
     </div>
   </div>
@@ -227,7 +208,7 @@
           </div>
           <div class="project-card">
             <a href="https://shopify-blog-hyperlink-ehancer.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-thumb">
-              <img src="src/img/shopify html.png" alt="Shopify HTML Enhancer">
+              <img src="src/img/shopify-html-enhancer.png" alt="Shopify HTML Enhancer">
               <span class="project-overlay">
                 <span class="project-overlay-title">Shopify HTML Enhancer</span>
                 <span class="project-overlay-cta">View Project</span>
@@ -388,9 +369,9 @@
           </div>
           <form id="contact-form" class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/">
             <input type="hidden" name="form-name" value="contact" />
-            <div class="hidden">
+            <p class="honeypot">
               <label>Don't fill this out if you're human: <input name="bot-field" /></label>
-            </div>
+            </p>
             <div class="form-group">
               <label for="name">Name</label>
               <input type="text" id="name" name="name" autocomplete="name" required>
@@ -447,7 +428,6 @@
     </footer>
   </div>
 
-  <script src="invitation.js"></script>
-  <script src="script.js"></script>
+  <script type="module" src="js/portfolio.js"></script>
 </body>
 </html>

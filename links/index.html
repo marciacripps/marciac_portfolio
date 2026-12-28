@@ -20,8 +20,10 @@
       document.documentElement.classList.add('js');
     })();
   </script>
-  <link rel="stylesheet" href="../invitation.css">
-  <link rel="stylesheet" href="../links.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/invitation.css">
+  <link rel="stylesheet" href="../css/links.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -44,28 +46,6 @@
             <a href="../#portfolio" class="invite-alt">or view the full portfolio</a>
           </div>
         </div>
-
-        <button type="button" class="seal-button" id="open-seal" aria-controls="invite-card" aria-expanded="false" aria-label="Open the invitation"></button>
-
-        <div class="doors" aria-hidden="true">
-          <div class="door door-left">
-            <div class="door-face door-front">
-              <span class="door-art"></span>
-              <span class="vellum"></span>
-              <span class="seal-half"><span class="seal-face">MC</span></span>
-            </div>
-            <div class="door-face door-back"></div>
-          </div>
-          <div class="door door-right">
-            <div class="door-face door-front">
-              <span class="door-art"></span>
-              <span class="vellum"></span>
-              <span class="seal-half"><span class="seal-face">MC</span></span>
-            </div>
-            <div class="door-face door-back"></div>
-          </div>
-        </div>
-        <p class="invitation-hint" aria-hidden="true"><span><span class="hint-touch">Tap</span><span class="hint-mouse">Click</span> the seal to open</span></p>
       </div>
     </div>
   </div>
@@ -239,7 +219,7 @@
         <p class="signup-note">Leave your email for updates on new projects, episodes, and finds.</p>
         <form class="signup" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/links/?subscribed=1#stay-in-touch">
           <input type="hidden" name="form-name" value="newsletter">
-          <p class="hidden-field"><label>Don't fill this out: <input name="bot-field"></label></p>
+          <p class="honeypot"><label>Don't fill this out: <input name="bot-field"></label></p>
           <label class="visually-hidden" for="signup-email">Email address</label>
           <input id="signup-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
           <button type="submit">Sign up</button>
@@ -254,7 +234,6 @@
     </div>
   </main>
 
-  <script src="../invitation.js"></script>
-  <script src="../links.js"></script>
+  <script type="module" src="../js/links.js"></script>
 </body>
 </html>

@@ -3,32 +3,6 @@
    Toile, double doors & a breakable seal
    ============================================ */
 
-:root {
-  --primary: #1e3a5f;
-  --primary-deep: #142a47;
-  --primary-light: #2c5aa0;
-  --text: #2d2926;
-  --text-light: #6b625a;
-  --background: #faf7f2;
-  --paper: #fdfaf3;
-  --paper-shade: #f3ecdf;
-  --toile: url('src/img/horse_bluewillow.jpg');
-  --ornament-navy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='108' height='10' viewBox='0 0 108 10'%3E%3Cg fill='none' stroke='%231e3a5f'%3E%3Cpath d='M0 5h44M64 5h44'/%3E%3Cpath d='M54 1l4 4-4 4-4-4z' fill='%231e3a5f'/%3E%3C/g%3E%3C/svg%3E");
-  --ornament-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='14' viewBox='0 0 140 14'%3E%3Cg fill='none' stroke='%23a8843f' stroke-width='.8'%3E%3Cpath d='M0 7h52M88 7h52'/%3E%3Cpath d='M52 7c4-5 9-5 12 0M88 7c-4-5-9-5-12 0M52 7c4 5 9 5 12 0M88 7c-4 5-9 5-12 0'/%3E%3Cpath d='M70 2l5 5-5 5-5-5z' fill='%23b8924a'/%3E%3C/g%3E%3C/svg%3E");
-  --script: 'Imperial Script', 'Playfair Display', cursive;
-  --gold: #b8924a;
-  --gold-light: #e6cf94;
-  --gold-foil: linear-gradient(115deg, #8c6d32 0%, #d4b56f 16%, #f3e2a9 28%, #b8924a 44%, #ecd492 60%, #9b7a3a 78%, #d9bd7c 100%);
-  --gold-foil-deep: linear-gradient(115deg, #7a5c25 0%, #b8924a 20%, #dcc07f 34%, #9a7737 50%, #c7a45d 68%, #80622a 84%, #b8964f 100%);
-  --linen:
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px);
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .24 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --paper-grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .32 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --ease-door: cubic-bezier(0.6, 0.02, 0.22, 1);
-  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 html:not(.js) .invitation-screen {
   display: none;
 }
@@ -127,6 +101,19 @@ html:not(.js) .invitation-screen {
   transition: transform 0.12s linear;
 }
 
+/* The doors and seal are added by js/components/invitation.js */
+.invitation:not(.is-ready) {
+  visibility: hidden;
+}
+
+.invitation.is-ready {
+  animation: invitation-arrive 0.6s ease both;
+}
+
+@keyframes invitation-arrive {
+  from { opacity: 0; }
+}
+
 /* Cream card revealed behind the doors */
 .invite-card {
   position: absolute;
@@ -141,8 +128,8 @@ html:not(.js) .invitation-screen {
     linear-gradient(180deg, #fdfaf3 0%, #f8f2e6 100%);
   text-align: center;
   padding: 24cqi 10cqi 9cqi;
-  -webkit-mask: url('src/img/invite/deckle-mask.png') center / 100% 100% no-repeat;
-  mask: url('src/img/invite/deckle-mask.png') center / 100% 100% no-repeat;
+  -webkit-mask: url('../src/img/invite/deckle-mask.png') center / 100% 100% no-repeat;
+  mask: url('../src/img/invite/deckle-mask.png') center / 100% 100% no-repeat;
 }
 
 /* Gold-foil arched frame */
@@ -165,8 +152,8 @@ html:not(.js) .invitation-screen {
   pointer-events: none;
   background: var(--gold-foil-deep);
   background-size: 260% 100%;
-  -webkit-mask: url('src/img/invite/card-corner.png') center / contain no-repeat;
-  mask: url('src/img/invite/card-corner.png') center / contain no-repeat;
+  -webkit-mask: url('../src/img/invite/card-corner.png') center / contain no-repeat;
+  mask: url('../src/img/invite/card-corner.png') center / contain no-repeat;
   animation: foil-sheen 9s ease-in-out infinite alternate;
 }
 
@@ -200,7 +187,7 @@ html:not(.js) .invitation-screen {
 
 .invite-line {
   margin: 4.5cqi 0 0;
-  font-family: 'Crimson Pro', Georgia, serif;
+  font-family: var(--font-body);
   font-style: italic;
   font-size: clamp(1rem, 5.2cqi, 1.95rem);
   line-height: 1.45;
@@ -222,7 +209,7 @@ html:not(.js) .invitation-screen {
 
 .invite-name {
   margin: -1cqi 0 2cqi;
-  font-family: var(--script);
+  font-family: var(--font-script);
   font-weight: 400;
   font-size: clamp(3.8rem, 25cqi, 9.6rem);
   line-height: 1.15;
@@ -236,7 +223,7 @@ html:not(.js) .invitation-screen {
   border-radius: 1px;
   background: var(--primary);
   color: var(--paper);
-  font-family: 'Crimson Pro', Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.9rem, 4cqi, 1.5rem);
   font-weight: 600;
   letter-spacing: 0.3em;
@@ -269,7 +256,7 @@ html:not(.js) .invitation-screen {
 
 .invite-alt {
   margin-top: 6cqi;
-  font-family: 'Crimson Pro', Georgia, serif;
+  font-family: var(--font-body);
   font-style: italic;
   font-size: clamp(0.95rem, 4.4cqi, 1.6rem);
   color: var(--text-light);
@@ -374,8 +361,8 @@ html:not(.js) .invitation-screen {
   pointer-events: none;
   background: var(--gold-foil);
   background-size: 260% 100%;
-  -webkit-mask: url('src/img/invite/door-botanical.png') center / 100% 100% no-repeat;
-  mask: url('src/img/invite/door-botanical.png') center / 100% 100% no-repeat;
+  -webkit-mask: url('../src/img/invite/door-botanical.png') center / 100% 100% no-repeat;
+  mask: url('../src/img/invite/door-botanical.png') center / 100% 100% no-repeat;
   animation: foil-sheen 9s ease-in-out infinite alternate;
 }
 
@@ -474,9 +461,9 @@ html:not(.js) .invitation-screen {
   width: var(--seal);
   height: var(--seal);
   padding: calc(var(--seal) * 0.02) calc(var(--seal) * 0.06) 0 0;
-  background: url('src/img/invite/wax-seal.png') center / 100% 100% no-repeat;
+  background: url('../src/img/invite/wax-seal.png') center / 100% 100% no-repeat;
   color: #a2895c;
-  font-family: var(--script);
+  font-family: var(--font-script);
   font-weight: 400;
   font-size: calc(var(--seal) * 0.36);
   line-height: 1;
@@ -551,7 +538,7 @@ html:not(.js) .invitation-screen {
   align-items: center;
   justify-content: center;
   gap: 0.7em;
-  font-family: 'Crimson Pro', Georgia, serif;
+  font-family: var(--font-body);
   font-style: italic;
   font-size: clamp(0.95rem, 3.6cqi, 1.25rem);
   letter-spacing: 0.04em;
@@ -629,6 +616,8 @@ html:not(.js) .invitation-screen {
     transition: none !important;
   }
 
+  .invitation,
+  .invitation-hint,
   .seal-button::before,
   .door-art,
   .card-botanicals::before,

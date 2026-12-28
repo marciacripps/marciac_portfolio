@@ -1,11 +1,16 @@
 [build]
   publish = "."
-  command = ""
+  # Fails the deploy if any page links to a file that doesn't exist
+  command = "node scripts/check-site.mjs"
 
-# Use Ubuntu Noble (24.04) instead of Focal (20.04) to avoid deprecation
-# Updated: 2024-08-05 to fix deprecation warnings
 [build.environment]
   NODE_VERSION = "22"
+
+# The résumé used to live here; keep old links working
+[[redirects]]
+  from = "/src/MCRIPPS_SWE26.pdf"
+  to = "/src/Marcia_Cripps_Resume.pdf"
+  status = 301
 
 # Security headers
 [[headers]]
@@ -14,4 +19,4 @@
     X-Frame-Options = "DENY"
     X-XSS-Protection = "1; mode=block"
     X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin" 
+    Referrer-Policy = "strict-origin-when-cross-origin"
