@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
   {
@@ -67,9 +67,10 @@
     <div class="invitation-stage">
       <div class="invitation" id="invitation-card">
         <div class="invite-card" id="invite-card" inert>
+          <span class="card-botanicals" aria-hidden="true"></span>
           <div class="invite-card-inner">
             <span class="invite-flourish" aria-hidden="true"></span>
-            <p class="invite-line" id="invite-line">You are cordially invited<br> to view the portfolio of</p>
+            <p class="invite-line" id="invite-line"><span class="invite-kicker">You are cordially invited</span> to view the portfolio of</p>
             <p class="invite-name" id="invite-name">Marcia</p>
             <span class="invite-flourish" aria-hidden="true"></span>
             <button type="button" class="come-in-btn" id="come-in" aria-describedby="invite-line invite-name">Come in</button>
@@ -82,22 +83,23 @@
         <div class="doors" aria-hidden="true">
           <div class="door door-left">
             <div class="door-face door-front">
-              <span class="seal-half"><span class="seal-face">Open</span></span>
+              <span class="door-art"></span>
+              <span class="vellum"></span>
+              <span class="seal-half"><span class="seal-face">MC</span></span>
             </div>
             <div class="door-face door-back"></div>
           </div>
           <div class="door door-right">
             <div class="door-face door-front">
-              <span class="seal-half"><span class="seal-face">Open</span></span>
+              <span class="door-art"></span>
+              <span class="vellum"></span>
+              <span class="seal-half"><span class="seal-face">MC</span></span>
             </div>
             <div class="door-face door-back"></div>
           </div>
         </div>
+        <p class="invitation-hint" aria-hidden="true"><span><span class="hint-touch">Tap</span><span class="hint-mouse">Click</span> the seal to open</span></p>
       </div>
-    </div>
-
-    <div class="invitation-horses" aria-hidden="true">
-      <img src="src/img/horse-jump-sketch.png" alt="">
     </div>
   </div>
 

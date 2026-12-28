@@ -156,11 +156,10 @@ html[data-stage="invite"] .links-shell > .links-card > * {
 }
 
 .profile-name {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2rem, 7vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-family: 'Imperial Script', 'Playfair Display', cursive;
+  font-size: clamp(3rem, 11vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.15;
 }
 
 .profile-name:focus {
@@ -168,6 +167,7 @@ html[data-stage="invite"] .links-shell > .links-card > * {
 }
 
 .profile-name em {
+  font-style: normal;
   color: var(--primary);
 }
 

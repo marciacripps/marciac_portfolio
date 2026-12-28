@@ -1,6 +1,6 @@
 /* ============================================
    THE INVITATION — shared by the portfolio and links pages
-   Toile, jumping horses, double doors & a breakable seal
+   Toile, double doors & a breakable seal
    ============================================ */
 
 :root {
@@ -14,6 +14,17 @@
   --paper-shade: #f3ecdf;
   --toile: url('src/img/horse_bluewillow.jpg');
   --ornament-navy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='108' height='10' viewBox='0 0 108 10'%3E%3Cg fill='none' stroke='%231e3a5f'%3E%3Cpath d='M0 5h44M64 5h44'/%3E%3Cpath d='M54 1l4 4-4 4-4-4z' fill='%231e3a5f'/%3E%3C/g%3E%3C/svg%3E");
+  --ornament-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='14' viewBox='0 0 140 14'%3E%3Cg fill='none' stroke='%23a8843f' stroke-width='.8'%3E%3Cpath d='M0 7h52M88 7h52'/%3E%3Cpath d='M52 7c4-5 9-5 12 0M88 7c-4-5-9-5-12 0M52 7c4 5 9 5 12 0M88 7c-4 5-9 5-12 0'/%3E%3Cpath d='M70 2l5 5-5 5-5-5z' fill='%23b8924a'/%3E%3C/g%3E%3C/svg%3E");
+  --script: 'Imperial Script', 'Playfair Display', cursive;
+  --gold: #b8924a;
+  --gold-light: #e6cf94;
+  --gold-foil: linear-gradient(115deg, #8c6d32 0%, #d4b56f 16%, #f3e2a9 28%, #b8924a 44%, #ecd492 60%, #9b7a3a 78%, #d9bd7c 100%);
+  --gold-foil-deep: linear-gradient(115deg, #7a5c25 0%, #b8924a 20%, #dcc07f 34%, #9a7737 50%, #c7a45d 68%, #80622a 84%, #b8964f 100%);
+  --linen:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px);
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .24 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .32 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --ease-door: cubic-bezier(0.6, 0.02, 0.22, 1);
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -34,6 +45,7 @@ html:not(.js) .invitation-screen {
   overflow: hidden;
   background-color: var(--background);
   isolation: isolate;
+  --inv-w: min(620px, 92vw, calc(84svh / 1.5));
   --drift-x: 0px;
   --drift-y: 0px;
   transition: opacity 0.9s ease;
@@ -97,8 +109,7 @@ html:not(.js) .invitation-screen {
 
 /* ---- The invitation itself ---- */
 .invitation {
-  --inv-w: min(400px, 84vw, calc(68svh / 1.5));
-  --seal: clamp(78px, calc(var(--inv-w) * 0.27), 108px);
+  --seal: clamp(92px, calc(var(--inv-w) * 0.3), 180px);
   --door-open: 112deg;
   --tilt-x: 0deg;
   --tilt-y: 0deg;
@@ -124,29 +135,48 @@ html:not(.js) .invitation-screen {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
   background:
-    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.7), transparent 70%),
-    var(--paper);
+    radial-gradient(ellipse at 50% 38%, rgba(255, 255, 255, 0.75), transparent 72%),
+    var(--paper-grain),
+    linear-gradient(180deg, #fdfaf3 0%, #f8f2e6 100%);
   text-align: center;
-  padding: 13cqi 10cqi;
+  padding: 24cqi 10cqi 9cqi;
+  -webkit-mask: url('src/img/invite/deckle-mask.png') center / 100% 100% no-repeat;
+  mask: url('src/img/invite/deckle-mask.png') center / 100% 100% no-repeat;
 }
 
-.invite-card::before,
-.invite-card::after {
+/* Gold-foil arched frame */
+.invite-card::before {
   content: '';
   position: absolute;
+  inset: 0;
   pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23977636'/%3E%3Cstop offset='.3' stop-color='%23dcc07f'/%3E%3Cstop offset='.55' stop-color='%23a8843f'/%3E%3Cstop offset='.8' stop-color='%23d4b56f'/%3E%3Cstop offset='1' stop-color='%238c6d32'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' vector-effect='non-scaling-stroke'%3E%3Cpath d='M13 289V101a87 87 0 0 1 174 0v188z' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M18 284V101a82 82 0 0 1 164 0v183z' stroke-width='.7' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M100 14.5l3 3-3 3-3-3z' fill='%23b8924a' stroke='none'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
-.invite-card::before {
-  inset: 3.2cqi;
-  border: 1.5px solid var(--primary);
+/* Gold botanical sprigs tucked into the corners outside the arch */
+.card-botanicals::before,
+.card-botanicals::after {
+  content: '';
+  position: absolute;
+  top: 2.6cqi;
+  width: 34cqi;
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: var(--gold-foil-deep);
+  background-size: 260% 100%;
+  -webkit-mask: url('src/img/invite/card-corner.png') center / contain no-repeat;
+  mask: url('src/img/invite/card-corner.png') center / contain no-repeat;
+  animation: foil-sheen 9s ease-in-out infinite alternate;
 }
 
-.invite-card::after {
-  inset: 4.6cqi;
-  border: 0.5px solid rgba(30, 58, 95, 0.55);
+.card-botanicals::before {
+  left: 2.6cqi;
+}
+
+.card-botanicals::after {
+  right: 2.6cqi;
+  transform: scaleX(-1);
 }
 
 .invite-card-inner {
@@ -163,50 +193,61 @@ html:not(.js) .invitation-screen {
 
 .invite-flourish {
   display: block;
-  width: 27cqi;
-  height: 2.5cqi;
-  background: var(--ornament-navy) center / contain no-repeat;
+  width: 34cqi;
+  height: 3.4cqi;
+  background: var(--ornament-gold) center / contain no-repeat;
 }
 
 .invite-line {
-  margin: 6cqi 0 1.5cqi;
+  margin: 4.5cqi 0 0;
   font-family: 'Crimson Pro', Georgia, serif;
   font-style: italic;
-  font-size: clamp(1.05rem, 5.6cqi, 1.45rem);
-  line-height: 1.5;
+  font-size: clamp(1rem, 5.2cqi, 1.95rem);
+  line-height: 1.45;
   letter-spacing: 0.01em;
   color: var(--text);
 }
 
-.invite-name {
-  margin-bottom: 5cqi;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
+.invite-kicker {
+  display: block;
+  margin-bottom: 1.6cqi;
+  font-style: normal;
   font-weight: 600;
-  font-size: clamp(2.8rem, 17cqi, 4.4rem);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-size: clamp(0.68rem, 3.3cqi, 1.25rem);
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.invite-name {
+  margin: -1cqi 0 2cqi;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(3.8rem, 25cqi, 9.6rem);
+  line-height: 1.15;
   color: var(--primary);
 }
 
 .come-in-btn {
-  margin-top: 8cqi;
-  padding: 0.85rem 2.2rem;
+  margin-top: 7cqi;
+  padding: 0.85em 2.2em;
   border: none;
   border-radius: 1px;
   background: var(--primary);
   color: var(--paper);
   font-family: 'Crimson Pro', Georgia, serif;
-  font-size: clamp(0.9rem, 4cqi, 1.02rem);
+  font-size: clamp(0.9rem, 4cqi, 1.5rem);
   font-weight: 600;
   letter-spacing: 0.3em;
   text-indent: 0.3em;
   text-transform: uppercase;
   cursor: pointer;
   box-shadow:
-    0 0 0 1px var(--primary),
+    inset 0 0 0 3px var(--primary),
+    inset 0 0 0 3.6px var(--gold-light),
     0 0 0 4px var(--paper),
-    0 0 0 5px var(--primary);
+    0 0 0 5px var(--gold);
   transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -214,9 +255,10 @@ html:not(.js) .invitation-screen {
   background: var(--primary-light);
   transform: translateY(-2px);
   box-shadow:
-    0 0 0 1px var(--primary-light),
+    inset 0 0 0 3px var(--primary-light),
+    inset 0 0 0 3.6px var(--gold-light),
     0 0 0 4px var(--paper),
-    0 0 0 5px var(--primary-light),
+    0 0 0 5px var(--gold),
     0 10px 18px rgba(20, 42, 71, 0.18);
 }
 
@@ -229,7 +271,7 @@ html:not(.js) .invitation-screen {
   margin-top: 6cqi;
   font-family: 'Crimson Pro', Georgia, serif;
   font-style: italic;
-  font-size: clamp(0.95rem, 4.4cqi, 1.1rem);
+  font-size: clamp(0.95rem, 4.4cqi, 1.6rem);
   color: var(--text-light);
   text-decoration: none;
   border-bottom: 1px solid rgba(30, 58, 95, 0.3);
@@ -275,9 +317,13 @@ html:not(.js) .invitation-screen {
 }
 
 .door-front {
+  overflow: hidden;
+  isolation: isolate;
   background:
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
-    linear-gradient(160deg, #24466f 0%, var(--primary) 45%, var(--primary-deep) 100%);
+    var(--linen),
+    var(--paper-grain-light),
+    radial-gradient(ellipse 120% 70% at 50% 45%, rgba(255, 255, 255, 0.06), transparent 70%),
+    linear-gradient(160deg, #22436b 0%, #1b3558 45%, #11233c 100%);
 }
 
 .door-left .door-front {
@@ -290,28 +336,77 @@ html:not(.js) .invitation-screen {
   box-shadow: inset 14px 0 18px -14px rgba(5, 12, 24, 0.75);
 }
 
-/* Engraved double-rule panels */
+/* Gold-foil double-rule panels */
 .door-front::before,
 .door-front::after {
   content: '';
   position: absolute;
+  z-index: 1;
   pointer-events: none;
+  border-style: solid;
+  border-image: var(--gold-foil) 1;
 }
 
 .door-front::before {
-  inset: 6.4cqi;
-  border: 1px solid rgba(243, 236, 223, 0.6);
+  inset: 4.2cqi;
+  border-width: 1.2px;
+  opacity: 0.95;
 }
 
 .door-front::after {
-  inset: 8.2cqi;
-  border: 0.5px solid rgba(243, 236, 223, 0.28);
+  inset: 5.8cqi;
+  border-width: 0.6px;
+  opacity: 0.6;
 }
 
-.door-left .door-front::before { right: 3cqi; }
-.door-left .door-front::after { right: 4.8cqi; }
-.door-right .door-front::before { left: 3cqi; }
-.door-right .door-front::after { left: 4.8cqi; }
+.door-left .door-front::before { right: 2.6cqi; }
+.door-left .door-front::after { right: 4.2cqi; }
+.door-right .door-front::before { left: 2.6cqi; }
+.door-right .door-front::after { left: 4.2cqi; }
+
+/* One botanical engraving printed across the closed gatefold */
+.door-art {
+  position: absolute;
+  z-index: 2;
+  top: 8cqi;
+  bottom: 8cqi;
+  width: 75.4cqi;
+  pointer-events: none;
+  background: var(--gold-foil);
+  background-size: 260% 100%;
+  -webkit-mask: url('src/img/invite/door-botanical.png') center / 100% 100% no-repeat;
+  mask: url('src/img/invite/door-botanical.png') center / 100% 100% no-repeat;
+  animation: foil-sheen 9s ease-in-out infinite alternate;
+}
+
+.door-left .door-art { left: 12.3cqi; }
+.door-right .door-art { left: -37.7cqi; }
+
+/* Vellum belly band, split down the seam */
+.vellum {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 30cqi;
+  margin-top: -15cqi;
+  pointer-events: none;
+  background:
+    var(--paper-grain-light),
+    linear-gradient(180deg, rgba(253, 250, 243, 0.3), rgba(253, 250, 243, 0.2) 50%, rgba(253, 250, 243, 0.28));
+  border-block: 1px solid rgba(253, 250, 243, 0.42);
+  box-shadow: 0 2px 6px rgba(5, 12, 24, 0.22);
+}
+
+.vellum::before {
+  content: '';
+  position: absolute;
+  inset: 2.2cqi 0;
+  border-block: 0.6px solid;
+  border-image: var(--gold-foil) 1;
+  opacity: 0.8;
+}
 
 /* Toile lining on the inside of each door */
 .door-back {
@@ -321,7 +416,9 @@ html:not(.js) .invitation-screen {
   background-size: 260px auto;
   background-position: center;
   background-blend-mode: multiply;
-  box-shadow: inset 0 0 0 1px rgba(30, 58, 95, 0.25);
+  box-shadow:
+    inset 0 0 0 2.5cqi rgba(253, 250, 243, 0.55),
+    inset 0 0 0 calc(2.5cqi + 1px) var(--gold);
 }
 
 .door-left .door-back { border-radius: 0 6px 6px 0; }
@@ -361,8 +458,9 @@ html:not(.js) .invitation-screen {
   width: calc(var(--seal) / 2);
   height: var(--seal);
   margin-top: calc(var(--seal) / -2);
+  z-index: 4;
   overflow: hidden;
-  filter: drop-shadow(0 5px 7px rgba(5, 12, 24, 0.4));
+  filter: drop-shadow(0 4px 5px rgba(5, 12, 24, 0.45)) drop-shadow(0 1px 1px rgba(5, 12, 24, 0.3));
 }
 
 .door-left .seal-half { right: 0; }
@@ -375,20 +473,16 @@ html:not(.js) .invitation-screen {
   place-items: center;
   width: var(--seal);
   height: var(--seal);
-  border-radius: 50%;
-  background: radial-gradient(circle at 36% 30%, #fffdf8 0%, var(--paper-shade) 52%, #e2d6c1 100%);
-  color: var(--primary);
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 600;
-  font-size: calc(var(--seal) * 0.25);
-  letter-spacing: 0.02em;
-  box-shadow:
-    inset 0 0 0 calc(var(--seal) * 0.05) var(--paper-shade),
-    inset 0 0 0 calc(var(--seal) * 0.065) var(--primary),
-    inset 0 0 0 calc(var(--seal) * 0.1) var(--paper-shade),
-    inset 0 0 0 calc(var(--seal) * 0.108) rgba(30, 58, 95, 0.45),
-    inset 0 -3px 6px rgba(120, 100, 70, 0.25);
+  padding: calc(var(--seal) * 0.02) calc(var(--seal) * 0.06) 0 0;
+  background: url('src/img/invite/wax-seal.png') center / 100% 100% no-repeat;
+  color: #a2895c;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: calc(var(--seal) * 0.36);
+  line-height: 1;
+  text-shadow:
+    0 1px 0 rgba(255, 253, 245, 0.95),
+    0 -1px 1px rgba(110, 86, 44, 0.45);
   transition: transform 0.35s var(--ease-soft);
 }
 
@@ -414,9 +508,9 @@ html:not(.js) .invitation-screen {
 .seal-button::before {
   content: '';
   position: absolute;
-  inset: -6px;
+  inset: -4px;
   border-radius: 50%;
-  border: 1px solid rgba(243, 236, 223, 0.7);
+  border: 1px solid rgba(230, 207, 148, 0.85);
   animation: seal-ripple 2.8s ease-out infinite;
   pointer-events: none;
 }
@@ -446,32 +540,63 @@ html:not(.js) .invitation-screen {
   animation: none;
 }
 
+/* ---- Prompt under the closed invitation ---- */
+.invitation-hint {
+  position: absolute;
+  top: calc(100% + clamp(0.6rem, 2.4svh, 1.2rem));
+  left: 0;
+  right: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 3.6cqi, 1.25rem);
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  animation: hint-breathe 3.2s ease-in-out infinite;
+}
+
+.invitation-hint::before,
+.invitation-hint::after {
+  content: '';
+  width: 2.2em;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.hint-mouse { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .hint-touch { display: none; }
+  .hint-mouse { display: inline; }
+}
+
+.invitation.is-opening .invitation-hint,
+.invitation.is-open .invitation-hint {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes hint-breathe {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+@keyframes foil-sheen {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
 @keyframes seal-ripple {
   0% { transform: scale(0.92); opacity: 0; }
   25% { opacity: 0.9; }
   100% { transform: scale(1.45); opacity: 0; }
-}
-
-/* ---- Jumping horses ---- */
-.invitation-horses {
-  position: relative;
-  z-index: 1;
-  width: min(560px, 100vw);
-  margin-top: 0.5rem;
-  line-height: 0;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  translate: var(--drift-x) var(--drift-y);
-  transition: translate 0.6s var(--ease-soft), opacity 1.2s ease;
-}
-
-.invitation-horses img {
-  display: block;
-  width: 100%;
-  height: auto;
-  opacity: 0.86;
-  clip-path: inset(18% 0 16% 0);
-  margin-block: -10.8% -9.6%;
 }
 
 /* ---- Leaving the invitation ---- */
@@ -482,22 +607,6 @@ html:not(.js) .invitation-screen {
 .invitation-screen.is-leaving .invitation {
   transform: perspective(1400px) translateY(-10px) scale(1.04);
   transition: transform 0.9s ease;
-}
-
-/* Wide screens: horses gallop either side of the invitation */
-@media (min-width: 1000px) and (min-height: 600px) {
-  .invitation-horses {
-    position: absolute;
-    left: 50%;
-    bottom: clamp(0.5rem, 3svh, 2.5rem);
-    width: min(1320px, 98vw);
-    margin: 0;
-    transform: translateX(-50%);
-  }
-
-  .invitation-horses img {
-    opacity: 0.82;
-  }
 }
 
 @media (max-width: 600px) {
@@ -511,16 +620,19 @@ html:not(.js) .invitation-screen {
   .invitation-screen,
   .invitation-screen::before,
   .invitation,
-  .invitation-horses,
   .door,
   .invite-card-inner,
   .seal-face,
+  .invitation-hint,
   .seal-button,
   .come-in-btn {
     transition: none !important;
   }
 
-  .seal-button::before {
+  .seal-button::before,
+  .door-art,
+  .card-botanicals::before,
+  .card-botanicals::after {
     animation: none !important;
   }
 

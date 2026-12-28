@@ -185,17 +185,18 @@ main {
 }
 
 .logo {
-  font-family: 'Playfair Display', 'Georgia', serif;
-  font-size: 1.28rem;
-  font-weight: 700;
+  font-family: 'Imperial Script', 'Playfair Display', cursive;
+  font-size: 1.85rem;
+  font-weight: 400;
+  line-height: 1;
   color: var(--text);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .logo span {
+  margin-left: 0.18em;
   color: var(--primary);
-  font-style: italic;
 }
 
 .nav-links {
@@ -268,15 +269,15 @@ main {
 }
 
 .masthead-name {
-  font-family: 'Playfair Display', 'Georgia', serif;
-  font-size: clamp(3.4rem, 10vw, 7.5rem);
-  line-height: 0.95;
-  font-weight: 700;
+  font-family: 'Imperial Script', 'Playfair Display', cursive;
+  font-size: clamp(3rem, 13.5vw, 9.5rem);
+  line-height: 1.1;
+  font-weight: 400;
   color: var(--text);
-  letter-spacing: -0.03em;
 }
 
 .masthead-name em {
+  font-style: normal;
   color: var(--primary);
 }
 
@@ -924,7 +925,7 @@ footer {
 
 footer .logo {
   color: #ede8e0;
-  font-size: 1.35rem;
+  font-size: 2.2rem;
 }
 
 footer .logo span {
@@ -1065,7 +1066,7 @@ main section.fade-in {
   }
 
   .logo {
-    font-size: 1.1rem;
+    font-size: 1.6rem;
   }
 
   .masthead {
@@ -1146,7 +1147,7 @@ main section.fade-in {
   }
 
   .logo {
-    font-size: 1.02rem;
+    font-size: 1.3rem;
   }
 
   .about-actions {
